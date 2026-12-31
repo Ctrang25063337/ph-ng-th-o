@@ -1,0 +1,375 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Vương Quốc Hoa Hồng & Mây Kẹo — Fairytale Rose Day */
+  --bg-canvas: #ffebf4;
+  --bg-folio: #fff9fc;
+  --bg-surface: #ffffff;
+  --text-primary: #4b2a3b;
+  --text-secondary: #7e5369;
+  --border-hairline: #f0c2d7;
+  --accent-rose: #d9588f;
+  --accent-berry: #8e2e5c;
+  --accent-gold: #d69a3b;
+  --accent-blush: #f7a8c9;
+  --accent-lilac: #a779c8;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  /* Đêm Cổ Tích Ánh Sao Hồng — Starlit Rose Twilight */
+  --bg-canvas: #1c1022;
+  --bg-folio: #271731;
+  --bg-surface: #321d3e;
+  --text-primary: #faebf2;
+  --text-secondary: #cfa6bc;
+  --border-hairline: #54325c;
+  --accent-rose: #f289b5;
+  --accent-berry: #ffd4e7;
+  --accent-gold: #f2c46d;
+  --accent-blush: #f7a8c9;
+  --accent-lilac: #d0a8f0;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    transition: background-color 0.45s var(--ease-flow), color 0.45s var(--ease-flow);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .dark body,
+  .dark p,
+  .dark li {
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Soft storybook parchment grain */
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Smooth fairytale rose-gold link underline */
+.iris-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.iris-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #e06c9f, #d69a3b);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s var(--ease-flow);
+}
+
+.iris-link:hover::after,
+.iris-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Tactile button press */
+.soft-press {
+  transition: transform 0.18s var(--ease-flow), box-shadow 0.2s var(--ease-flow),
+    background-color 0.2s var(--ease-flow), border-color 0.2s var(--ease-flow),
+    color 0.2s var(--ease-flow);
+}
+
+.soft-press:hover {
+  transform: translateY(-1px);
+}
+
+.soft-press:active {
+  transform: scale(0.97);
+}
+
+/* Cover title gradient — Enchanted Rose Gold & Berry */
+.cover-title-gradient {
+  background: linear-gradient(125deg, #e577a7 0%, #c0427b 46%, #7d2550 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .cover-title-gradient {
+  background: linear-gradient(125deg, #ffe2ee 0%, #f69ec4 48%, #f3cf80 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Floating enchanted rose pearl badge */
+.floating-orb-badge {
+  background: radial-gradient(circle at 30% 26%, #ffc1dc 0%, #ea71a5 48%, #bd4077 100%);
+  box-shadow:
+    0 12px 26px -8px rgba(189, 64, 119, 0.45),
+    inset 0 2px 7px rgba(255, 255, 255, 0.55);
+}
+
+.dark .floating-orb-badge {
+  background: radial-gradient(circle at 30% 26%, #f9b6d3 0%, #d45b92 52%, #8e2e5c 100%);
+  box-shadow:
+    0 12px 26px -8px rgba(0, 0, 0, 0.55),
+    inset 0 2px 6px rgba(255, 255, 255, 0.3);
+}
+
+/* Primary fairytale CTA button */
+.cover-cta-btn {
+  background: linear-gradient(90deg, #ee7fad 0%, #d6518b 50%, #e570a1 100%);
+  box-shadow:
+    0 12px 28px -8px rgba(196, 67, 124, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.cover-cta-btn:hover {
+  background: linear-gradient(90deg, #e56a9c 0%, #c13f78 50%, #d65b8e 100%);
+}
+
+/* Subtle blush silk sidebar tint */
+.pastel-sidebar-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 237, 245, 0.88) 0%,
+    rgba(253, 226, 239, 0.86) 52%,
+    rgba(244, 220, 242, 0.9) 100%
+  );
+}
+
+.dark .pastel-sidebar-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(35, 19, 43, 0.88) 0%,
+    rgba(44, 22, 53, 0.88) 52%,
+    rgba(56, 25, 62, 0.9) 100%
+  );
+}
+
+/* Fairytale petal drift animation */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(90px, 110vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal-fall {
+  animation: petalFall linear infinite;
+}
+
+/* Reveal & entrance animations */
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpSoft 0.65s var(--ease-flow) both;
+}
+
+@keyframes coverFlipOut {
+  0% {
+    opacity: 1;
+    transform: perspective(1800px) rotateY(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1800px) rotateY(-46deg) translateX(-36px) scale(0.95);
+  }
+}
+
+.animate-cover-flip {
+  transform-origin: left center;
+  animation: coverFlipOut 0.6s var(--ease-flow) forwards;
+}
+
+@keyframes folioOpenIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-folio-open {
+  animation: folioOpenIn 0.65s var(--ease-flow) both;
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.84) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(14deg);
+  }
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+}
+
+.animate-orb-float {
+  animation: orbFloat 5s ease-in-out infinite;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom rose scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 88, 143, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(190, 62, 118, 0.55);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-cover-flip,
+  .animate-folio-open,
+  .animate-star-twinkle,
+  .animate-orb-float,
+  .animate-petal-fall {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sakura-petal-layer {
+    display: none !important;
+  }
+}
+
+/* Print / Save PDF mode — preserve on-screen layout & fairytale colors */
+@page {
+  margin: 10mm;
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  .paper-grain-overlay {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas) !important;
+    color: var(--text-primary) !important;
+    min-height: auto !important;
+  }
+
+  .animate-fade-up,
+  .animate-cover-flip,
+  .animate-folio-open,
+  .animate-star-twinkle,
+  .animate-orb-float,
+  .animate-petal-fall {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cover-title-gradient {
+    color: #9e2d64 !important;
+    -webkit-text-fill-color: #9e2d64 !important;
+    background: none !important;
+  }
+
+  .dark .cover-title-gradient {
+    color: #ffd8ea !important;
+    -webkit-text-fill-color: #ffd8ea !important;
+    background: none !important;
+  }
+
+  section,
+  article,
+  figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,93 @@
+﻿Họ và tên: Tạ Phương Thảo
+MSV: 25063313
+Trường: Đại học Luật - ĐHQGHN
+Mã lớp: VNU1001 QHL4
+
+
+BÀI THỰC HÀNH TỆP TIN VÀ THƯ MỤC TRÊN WINDOWS
+
+
+I. Mục tiêu
+Rèn luyện kỹ năng tạo, đổi tên, sao chép, di chuyển, xóa tệp tin và thư mục một cách thành thạo trên hệ điều hành Windows.
+II. Nội dung thực hành
+1. Mở File Explorer bằng tổ hợp phím Windows + E hoặc nhấp vào biểu tượng thư mục trên thanh tác vụ.
+  
+
+2. Truy cập vào This PC và mở một ổ đĩa không phải ổ hệ thống (ví dụ D:, E:) hoặc thư mục Documents nếu chỉ có ổ C:.
+  
+
+
+
+3. Tạo thư mục mới bằng cách nhấp chuột phải -> New -> Folder. Đặt tên thư mục là ThucHanh_HoTenSinhVien.
+  
+
+4. Mở thư mục vừa tạo bằng cách nhấp đúp chuột.
+  
+
+
+
+5. Tạo tệp tin văn bản mới: chuột phải -> New -> Text Document và đặt tên là GhiChu.txt.
+  
+
+  
+
+
+6. Đổi tên tệp GhiChu.txt thành GhiChuQuanTrong.txt bằng chức năng Rename.
+  
+
+  
+
+7. Tạo thư mục con mới với tên TaiLieu.
+  
+
+  
+
+8. Sao chép tệp tin:
+  - Chọn tệp GhiChuQuanTrong.txt và nhấn Ctrl + C.
+  - Mở thư mục TaiLieu và nhấn Ctrl + V để dán bản sao.
+  
+
+  
+
+  
+
+9. Di chuyển tệp tin:
+  - Tạo tệp mới tên DiChuyen.txt.
+  
+
+  
+
+
+ 
+ - Chọn tệp và nhấn Cut
+  
+
+
+  - Mở thư mục TaiLieu và nhấn Ctrl + V để di chuyển tệp.
+  
+
+  
+
+
+
+
+10. Xóa tệp tin:
+  - Trong thư mục TaiLieu, chọn GhiChuQuanTrong.txt và nhấn Delete.
+  
+
+11. Xóa vĩnh viễn:
+  - Chọn DiChuyen.txt và nhấn Shift + Delete để xóa hoàn toàn.
+  
+
+
+
+
+
+
+
+
+
+
+
+12. Khôi phục từ Thùng rác:
+  - Mở Recycle Bin, tìm tệp đã xóa và chọn Restore để khôi phục.

@@ -1,0 +1,6 @@
+{
+  "name": "Digital Portfolio — Cao Thuỳ Trang",
+  "description": "Digital Portfolio học phần Nhập môn Công nghệ số và Trí tuệ Nhân tạo (VNU1001) của Cao Thuỳ Trang (MSSV 25063337, Trường Đại học Luật, ĐHQGHN), thiết kế theo chủ đề Adventure Time tinh tế và chuyên nghiệp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

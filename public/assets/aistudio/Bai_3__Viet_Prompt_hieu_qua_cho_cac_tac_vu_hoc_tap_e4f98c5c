@@ -1,0 +1,205 @@
+﻿Họ và tên: Tạ Phương Thảo
+MSV: 25063313
+Trường: Đại học Luật - ĐHQGHN
+Mã lớp: VNU1001 QHL4
+BÁO CÁO: Phát triển kỹ năng viết prompt hiệu quả với mô hình ngôn ngữ lớn
+
+
+I. Mục tiêu
+Mục tiêu của bài tập là phát triển năng lực viết prompt (lệnh đầu vào) hiệu quả để tận dụng tối đa khả năng của các mô hình ngôn ngữ lớn (LLMs) như ChatGPT trong các tác vụ học tập: tóm tắt tài liệu, giải thích khái niệm phức tạp và tạo bộ câu hỏi ôn tập. Bài tập giúp người học: (1) phân tích đặc điểm từng tác vụ; (2) thiết kế 3 phiên bản prompt (cơ bản — cải tiến — nâng cao); (3) thử nghiệm và so sánh kết quả; (4) rút ra nguyên tắc viết prompt hiệu quả.
+
+
+II. Phân tích ba tác vụ học tập
+1. Tóm tắt một bài đọc/tài liệu học thuật
+Mục tiêu học tập: Rút gọn nội dung dài thành các ý chính, giữ ý nghĩa học thuật, giúp người đọc nắm nhanh luận điểm và đóng góp nghiên cứu. Thách thức: Giữ nguyên tính chính xác học thuật, phân biệt luận điểm chính/phụ, giữ giọng điệu phù hợp (học thuật), giới hạn độ dài.
+2. Giải thích một khái niệm phức tạp
+Mục tiêu học tập: Làm rõ khái niệm để người chưa biết có thể hiểu; liên hệ với ví dụ thực tế; cung cấp các phép so sánh hoặc hình ảnh mental models. Thách thức: Điều chỉnh độ sâu cho đúng trình độ người học, tránh sử dụng thuật ngữ quá chuyên môn hoặc quá đơn giản.
+3. Tạo bộ câu hỏi ôn tập cho một chủ đề
+Mục tiêu học tập: Sinh bộ câu hỏi phân tầng mức độ nhận thức (Bloom’s Taxonomy) để đánh giá và củng cố kiến thức. Thách thức: Phân chia đúng cấp độ tư duy, cung cấp đáp án/đáp án gợi ý phù hợp, đảm bảo độ bao phủ chủ đề.
+
+
+III. Các phiên bản prompt cho từng tác vụ
+Ghi chú: Mỗi tác vụ có 3 phiên bản prompt: Cơ bản (ngắn gọn), Cải tiến (có cấu trúc), Nâng cao (áp dụng role prompting, few-shot, chain-of-thought khi phù hợp).
+Tác vụ 1 — Tóm tắt bài đọc/tài liệu học thuật: Bản án số 33/2023/HS-PT ngày 15 tháng 3 năm 2023 Toà án nhân dân Cấp cao tại Đà Nẵng.
+
+
+“Sau khi ly hôn, D vẫn ghen tuông và thường xuyên nhắn tin đe dọa sẽ giết chị P và gia đình chị P và đe dọa giết bị cáo Nguyễn Duy L vì cho rằng L là người ngăn cản, chia rẽ tình cảm giữa anh D và chị P. Trong đó, vào khoảng 02 giờ 00 sáng ngày 29/5/2021 (một ngày trước khi xảy ra vụ án), D tiếp tục đến tìm chị P nhưng chị P không mở cửa nên D đập cửa, là hét và đi vòng ra khu đất trống sau nhà ném đá lên vào cửa sổ phòng ngủ của chị P. Khoảng 19 giờ 00 ngày 30/5/2021, anh Nguyễn Văn D điều khiển xe mô tô hiệu Dream biển số 43K1-2411 chở cháu Nguyễn Thùy D đến trước quán Bê thui B P, đây cũng là nhà ở của gia đình Nguyễn Duy L, trên đường Nguyễn Tất Thành, thuộc thôn B, xã C, thành phố H, để đợi chị P ra đón cháu D. Lúc này, Nguyễn Duy L từ trong quán bê thui ra gặp anh D (anh D đang ngồi trên yên xe) và nói “có chuyện gì thì nói chuyện chứ răng hai giờ sáng mi lên đôi gạch vào nhà ?”; anh D nói lại: “ĐM, mày nói chuyện với ai rứa? Tao lên đập cửa sao mày không mở cửa”. Do bực tức nên L dùng tay phải đấm vào mặt anh D 01 cái, anh D bước xuống xe dùng tay đấm vào mặt L rồi đẩy L về phía sau. Vì trời tối nên cả L và anh D không nhìn biết rõ là cây bồ cào mà nghĩ là cây tre nên anh D xông vào chém L, L dùng bồ cào đánh trả lại anh D theo hướng từ trên xuống dưới, từ phải sang trái (theo hướng nhìn của L) phần mũi nhọn của cây bồ cào đâm trúng tay phải của anh D khiến anh D bị rớt con dao. Lúc này, cả L và anh D đều cúi người để nhặt con dao; L nhặt được dao trước, ngay khi nhặt được con dao thì L cầm dao trên tay phải chém về phía anh D nhiều cái theo chiều hướng khác nhau, anh D vừa đi lùi về phía sau vừa dùng hai tay đưa lên trước mặt để đỡ trong khi mũi nhọn bồ cào vẫn cắm trên tay phải, nên cây bồ cào rơi xuống đất, L tiếp tục chém anh D theo hướng từ trái sang phải (theo hướng nhìn của L) trúng vào vùng thắt lưng hông bên phải làm anh D bị ngã ngữa xuống nền sân. Lúc này, anh Nguyễn Duy T (sinh năm 1983) chạy đến dùng xe đạp chắn ngang người anh D để can ngăn, không cho L tiếp tục chém anh D và nói với L “đừng đánh nữa coi chừng chết người đi tù chừ”. Nghe vậy, L không chém nữa và cầm dao đi ra phía trước nhờ mọi người điện báo Công an và đưa anh D đi cấp cứu. Sau đó, anh D được anh T và anh Mai V (sinh năm 1984) đưa đến Bệnh viện Thái Bình D thành phố H để cấp cứu.
+Toà án cấp sơ thẩm tuyên xử: Tuyên bố bị cáo Nguyễn Duy L phạm tội “Giết người”. Xử phạt: Bị cáo Nguyễn Duy L 04 (Bốn) năm tù; thời hạn chấp hành hình phạt tù được tính từ ngày bị cáo bị bắt tạm giam (ngày 31/12/2021).
+Nhận định của Toà án cấp phúc thẩm:
+Nguyên nhân xảy ra sự việc bắt nguồn từ lỗi của bị hại D: Khi
+chưa ly hôn, trong thời gian còn ở chung trong nhà của bị cáo; bị hại D thường xuyên ghen tuông đánh đập em của bị cáo (chị Nguyễn Nữ Duy P) và làm cho em, cháu (con chị P) bị cáo căng thẳng tâm lý, thất vọng, đau khổ mà dẫn đến tự tử; mặc dù, chị phương và các con chị P không chết nhưng đã làm cho bị cáo bức xúc. Bên cạnh đó, sau khi ly hôn; giữa chị P với bị hại D không còn ràng buộc về hôn nhân và không còn mối quan hệ gia đình, không còn sống chung với gia đình bị cáo L nhưng bị hại D đã thực hiện liên tục, lặp đi, lặp lại nhiều lần hành vi trái pháp luật tác động đến bị cáo Nguyễn Duy L.
+Tòa án cấp sơ thẩm nhận định bị cáo L bị kích động tinh thần nhưng chưa đến mức bị kích động mạnh là chưa xem xét toàn diện nguyên nhân của vụ án, quá trình diễn biến của sự việc và mức độ nghiêm trọng của hành vi trái pháp luật của bị hại D đối với bị cáo L; kết án bị cáo Nguyễn Duy L về tội “Giết người” theo khoản 2 Điều 123 của Bộ luật Hình sự là không đúng pháp luật. Cho nên, HĐXX cấp phúc thẩm chuyển tội danh “Giết người” sang tội “Giết người trong trạng thái tinh thần bị kích động mạnh” đối với bị cáo Nguyễn Duy L theo quy định tại khoản 1 Điều 125 Bộ luật Hình sự.
+Toà án cấp phúc thẩm tuyên xử:
+Chấp nhận kháng cáo của bị cáo Nguyễn Duy L và sửa bản án sơ
+thẩm. Tuyên bố bị cáo Nguyễn Duy L, phạm tội: “Giết người trong trạng thái tinh thần bị kích động mạnh”. Xử phạt bị cáo Nguyễn Duy L 02 (hai) năm tù. Thời hạn tù tính từ ngày bị bắt tạm giam (ngày 31/12/2021).”
+Cấp độ
+	Prompt
+	Kết quả
+	Cơ bản
+	“Tóm tắt bản án số 33/2023/HS-PT ngày 15/3/2023 của TAND Cấp cao tại Đà Nẵng.”
+	AI liệt kê nội dung bản án nhưng không chỉ rõ vấn đề pháp lý và lập luận của tòa.
+	Cải tiến
+	“Tóm tắt bản án số 33/2023/HS-PT (TAND Cấp cao tại Đà Nẵng, 15/3/2023), trình bày rõ: (1) Sự kiện chính, (2) Vấn đề pháp lý, (3) Lập luận của tòa, (4) Phán quyết.”
+	Kết quả rõ ràng hơn, có bố cục pháp lý cụ thể.
+	Nâng cao
+	“Là sinh viên luật, hãy tóm tắt và phân tích bản án số 33/2023/HS-PT ngày 15/3/2023 của TAND Cấp cao tại Đà Nẵng trong 250 từ. Nêu rõ: sự kiện, tội danh, vấn đề pháp lý trọng tâm, lập luận của tòa, và đánh giá tính hợp lý của phán quyết theo Bộ luật Hình sự 2015.”
+	Phản hồi có chiều sâu, thể hiện tư duy lập luận pháp lý và quan điểm bình luận của sinh viên.
+	
+
+
+
+
+
+Tác vụ 2 — Giải thích một khái niệm phức tạp : Giải thích khái niệm “Năng lực pháp luật dân sự”
+* Giới thiệu 
+Khái niệm năng lực pháp luật dân sự
+Cá nhân là chủ thể đầu tiên của các quan hệ xã hội, là “tổng hòa các mối quan hệ xã hội”. Cá nhân – con người là trung tâm của các chính sách kinh tế, xã hội mà Đảng và Nhà nước ta đã và đang thực hiện với mục đích phục vụ con người, vì con người.
+Trong các quan hệ tài sản và quan hệ nhân thân mà luật dân sự điều chỉnh thì cá nhân là chủ thể nguyên sinh, đầu tiên và các chủ thể khác tham gia vào các quan hệ dân sự cũng thông qua hành vi của con người. Để tham gia vào quan hệ xã hội nói chung và quan hệ dân sự nói riêng, cá nhân phải có tư cách chủ thể để tham gia vào các quan hệ dân sự. Đây là năng lực chủ thể được tạo thành bởi năng lực pháp luật và năng lực hành vi.
+Điều 16 Bộ luật dân sự 2015 (BLDS) quy định:
+– Năng lực pháp luật dân sự (NLPLDS) của cá nhân là khả năng của cá nhân có quyền dân sự và nghĩa vụ dân sự
+– Mọi cá nhân đều có NLPLDS như nhau.
+– NLPLDS của cá nhân có từ khi người đó sinh ra và chấm dứt khi người đó chết.
+Năng lực pháp luật dân sự của cá nhân là khả năng, là tiền đề, điều kiện cần thiết để công dân có quyền, có nghĩa vụ; là thành phần không thể thiếu được của cá nhân với tư cách chủ thể của quan hệ pháp luật dân sự, là một mặt của năng lực chủ thể.
+Bắt đầu và chấm dứt năng lực pháp luật dân sự
+Khoản 3 Điều 16 BLDS thừa nhận năng lực pháp luật dân sự của cá nhân là thuộc tính gắn liền với cá nhân suốt đời và không bị ảnh hưởng bởi trạng thái tinh thần, tuổi tác, hoàn cảnh, tài sản…
+Một trường hợp ngoại lệ được pháp luật quy định là: “Người sinh ra và còn sống sau thời điểm mở thừa kế nhưng đã thành thai trước khi người để lại di sản thừa kế chết” vẫn được hưởng di sản thừa kế của người chết để lại. Như vậy, thai nhi đã được bảo lưu quyền thừa kế nếu còn sống sau khi sinh ra.
+
+
+Cấp độ
+	Prompt
+	Kết quả
+	Cơ bản
+	“Giải thích khái niệm năng lực pháp luật dân sự.”
+	AI chỉ đưa định nghĩa chung, không trích điều luật.
+	Cải tiến
+	“Giải thích khái niệm ‘năng lực pháp luật dân sự của cá nhân’ theo Bộ luật Dân sự 2015, kèm dẫn chứng điều luật và ví dụ minh họa.”
+	Câu trả lời đầy đủ hơn, có căn cứ Điều 16 BLDS 2015.
+	Nâng cao
+	“Đóng vai giảng viên Luật Dân sự, hãy giải thích khái niệm ‘năng lực pháp luật dân sự’ cho sinh viên năm nhất. Nêu: (1) Định nghĩa, (2) Căn cứ pháp lý, (3) Thời điểm phát sinh và chấm dứt, (4) So sánh với năng lực hành vi dân sự.”
+	Kết quả mang tính hệ thống, có lập luận và so sánh – tương tự bài giảng chuyên môn.
+	
+
+
+
+
+
+Tác vụ 3 — Tạo bộ câu hỏi ôn tập Luật Hình sự: Phân tích trách nhiệm bồi thường thiệt hại ngoài hợp đồng trong Bộ luật Dân sự 2015
+        
+Cấp độ
+	Prompt
+	Kết quả
+	Cơ bản
+	“Hãy tạo 5 câu hỏi ôn tập về yếu tố lỗi trong trách nhiệm bồi thường thiệt hại ngoài hợp đồng theo Bộ luật Dân sự 2015.”
+	Thiếu sự phân cấp độ nhận thức hoặc ví dụ minh họa.
+	Cải tiến
+	
+
+“Hãy tạo 5 câu hỏi ôn tập về yếu tố lỗi trong trách nhiệm bồi thường thiệt hại ngoài hợp đồng (theo BLDS 2015, từ Điều 584–589). Trong đó: 3 câu trắc nghiệm kiểm tra khái niệm, phân loại lỗi, vai trò của lỗi; 2 câu tự luận yêu cầu phân tích tình huống hoặc so sánh lỗi cố ý – lỗi vô ý. Viết câu hỏi rõ ràng, có đáp án gợi ý.”
+	
+
+
+
+	
+
+	
+
+3 câu trắc nghiệm và 2 câu tự luận, có đáp án ngắn gọn. Giúp sinh viên ôn tập toàn diện phần “yếu tố lỗi”.
+	
+
+
+
+	
+
+	Nâng cao
+	
+
+“Đóng vai giảng viên môn Luật Dân sự 1 đang chuẩn bị đề cương ôn tập cho sinh viên. Hãy tạo 7 câu hỏi ôn tập về ‘Yếu tố lỗi trong trách nhiệm bồi thường thiệt hại ngoài hợp đồng theo BLDS 2015’. Yêu cầu: (1) 3 câu nhận biết – khái niệm, vai trò của lỗi; (2) 2 câu thông hiểu – phân biệt lỗi cố ý và vô ý, xác định lỗi trong ví dụ; (3) 2 câu vận dụng – phân tích tình huống thực tế. Mỗi câu có đáp án gợi ý chi tiết, trích dẫn điều luật (Điều 584–589) và giải thích vì sao đúng.”
+	
+
+
+
+	
+
+	7 câu hỏi có cấu trúc rõ ràng, có giải thích chi tiết và trích dẫn điều luật.
+Thích hợp dùng trong ôn thi, bài tập nhóm, hoặc dạy học.
+	IV. Thử nghiệm và so sánh kết quả 
+Phương pháp thử nghiệm: Sử dụng ChatGPT (giao diện web) với cùng một phiên, copy-paste từng prompt và lưu lại kết quả. Ghi chú các tham số: nhiệt độ mặc định, không thay đổi model giữa các lần để đảm bảo tính nhất quán.
+A. Những quan sát chính
+1. Prompt cơ bản: Đầu ra ngắn, thiếu cấu trúc, đôi chỗ chung chung; phù hợp khi cần trả lời nhanh nhưng không phù hợp cho ứng dụng học thuật.
+2. Prompt cải tiến: Kết quả có cấu trúc rõ rệt, độ dài kiểm soát được, phù hợp cho tài liệu học thuật ngắn.
+3. Prompt nâng cao: Kết quả giàu nội dung, phù hợp với bối cảnh sư phạm; bổ sung phân tích và thảo luận; tuy nhiên cần thời gian chỉnh sửa ít nhiều để chuẩn hóa ngôn từ.
+B. Bảng so sánh tổng hợp
+Tác vụ học tập
+	Phiên bản Prompt
+	Chất lượng nội dung
+	Cấu trúc trình bày
+	Mức độ phù hợp với mục tiêu học tập
+	Tóm tắt tài liệu
+	Cơ bản
+	Thấp – thông tin rời rạc, thiếu trọng tâm
+	Rời rạc, không theo bố cục logic
+	Thấp – chưa giúp người học hiểu bản chất vấn đề
+	Tóm tắt tài liệu
+	Cải tiến
+	Trung bình – có sự sắp xếp ý tương đối hợp lý
+	Có bố cục, tuy nhiên chưa tối ưu về độ mạch lạc
+	Trung bình – hỗ trợ người học ôn tập khái quát nội dung
+	Tóm tắt tài liệu
+	Nâng cao
+	Cao – thể hiện khả năng khái quát hóa tốt, chọn lọc trọng tâm
+	Rất tốt – có mở đầu, thân bài, kết luận rõ ràng
+	Cao – giúp người học nắm được toàn cảnh vấn đề, tiết kiệm thời gian đọc
+	Giải thích khái niệm
+	Cơ bản
+	Thấp – định nghĩa sơ sài, thiếu ví dụ minh họa
+	Rời rạc – chỉ có 1 đoạn ngắn
+	Thấp – chưa giúp hiểu sâu bản chất học thuật
+	Giải thích khái niệm
+	Cải tiến
+	Trung bình – có sự phân tích và ví dụ cơ bản
+	Tốt – diễn đạt rõ ràng, có cấu trúc logic
+	Trung bình – giúp người học ghi nhớ khái niệm chính
+	Giải thích khái niệm
+	Nâng cao
+	Cao – nội dung toàn diện, có dẫn chiếu điều luật, ví dụ thực tế
+	Rất tốt – có cấu trúc 3 phần, lập luận rõ
+	Cao – hỗ trợ phân tích, vận dụng kiến thức vào thực tiễn
+	Tạo bộ câu hỏi ôn tập
+	Cơ bản
+	Trung bình – câu hỏi đúng trọng tâm nhưng thiếu phân loại
+	Rời rạc – chưa sắp xếp theo cấp độ nhận thức
+	Thấp – chỉ hỗ trợ ghi nhớ, không phát triển tư duy
+	Tạo bộ câu hỏi ôn tập
+	Cải tiến
+	Tốt – có sự đa dạng về dạng câu hỏi (trắc nghiệm, tự luận)
+	Tốt – có bố cục và mục tiêu rõ ràng
+	Tốt – hỗ trợ ôn luyện hiệu quả và toàn diện
+	Tạo bộ câu hỏi ôn tập
+	Nâng cao
+	Rất tốt – câu hỏi sâu sắc, có giải thích, đáp án chi tiết
+	Rất tốt – phân cấp độ tư duy (nhận biết, thông hiểu, vận dụng)
+	Rất tốt – phát triển tư duy phản biện và năng lực học thuật
+	
+
+V. Phân tích: Tại sao một số prompt hiệu quả hơn?
+1. Ngữ cảnh (Role Prompting) tăng tính phù hợp: Khi gán AI là “giảng viên” hoặc “chuyên gia”, mô hình điều chỉnh ngôn ngữ phù hợp (học thuật, chi tiết, có luận điểm). Role prompting giúp AI biết phong cách, trình độ đầu ra.
+2. Cấu trúc rõ ràng hạn chế đầu ra mơ hồ: Yêu cầu rõ ràng (số đoạn, độ dài, các phần cần nêu) giúp mô hình phân bố thông tin chính xác.
+3. Few-shot và ví dụ mẫu cải thiện chất lượng phong cách: Cung cấp 1–2 ví dụ mẫu về cách trình bày (ví dụ tóm tắt mẫu, dạng câu hỏi mẫu) giúp mô hình bắt chước định dạng mong muốn.
+4. Chain-of-thought (khi cần luận lý): Hướng dẫn AI giải thích từng bước giúp có các câu trả lời trình bày logic, đặc biệt hữu ích với giải thích khái niệm hoặc phân tích.
+5. Rõ ràng về mục tiêu và khán giả: Việc nêu đối tượng (sinh viên năm nhất, chuyên gia) và mục tiêu học tập (tổng quan vs đi sâu) giúp AI chọn mức độ chi tiết phù hợp.
+6. Giới hạn và constraints (độ dài, số luận điểm): Hạn chế giúp mô hình không lan man và tập trung vào nội dung quan trọng.
+
+
+VI. Nguyên tắc và mẹo viết prompt hiệu quả 
+1. Xác định rõ mục tiêu: Trước khi viết prompt, xác định bạn muốn gì: tóm tắt, giải thích, tạo câu hỏi, hoặc phản biện.
+2. Gán vai trò phù hợp: Dùng role prompting để đặt phong cách và mức độ chuyên môn.
+3. Yêu cầu cấu trúc cụ thể: Số đoạn, đề mục, bullet points, độ dài (số từ) giúp kiểm soát đầu ra.
+4. Cho ngữ cảnh cần thiết: Trình độ người học, mục đích sử dụng, nguồn dữ liệu (nếu cần).
+5. Sử dụng few-shot khi cần phong cách cố định: Đưa 1–2 ví dụ mẫu để mô hình bắt chước.
+6. Yêu cầu kiểm tra tự động (self-check): Yêu cầu AI liệt kê nguồn tham khảo hoặc nêu 2 điểm không chắc chắn để người dùng kiểm chứng.
+7. Tinh chỉnh theo vòng lặp: Thử nghiệm nhiều lần, điều chỉnh prompt dựa trên kết quả.
+8. Ghi lại và so sánh: Lưu kết quả (ảnh chụp màn hình) để phục vụ phân tích và chấm bài.
+VI. Kết luận
+Thực hành viết prompt trong lĩnh vực Luật học cho thấy rằng: cách đặt câu hỏi đúng quan trọng không kém câu trả lời đúng. Khi sinh viên biết cách xác định vai trò, mục tiêu, và phạm vi rõ ràng, AI sẽ trở thành công cụ hỗ trợ đắc lực trong học tập, nghiên cứu và tư duy pháp lý.
+Thông qua ba tác vụ thực hành — phân tích bản án số 33/2023/HS-PT, giải thích “năng lực pháp luật dân sự” và xây dựng câu hỏi ôn tập Luật Hình sự — sinh viên đã thấy rõ rằng prompt càng cụ thể, kết quả càng sâu sắc và gần với chuẩn mực học thuật pháp lý.
+AI không thay thế tư duy pháp lý của con người, nhưng nếu được sử dụng đúng cách, nó có thể trở thành “trợ lý học tập” mạnh mẽ, giúp sinh viên luật rèn luyện năng lực phân tích, phản biện và sáng tạo trong kỷ nguyên số.

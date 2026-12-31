@@ -1,0 +1,354 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Ban Ngày Ở Xứ Sở Ooo (extracted from treehouse_landscape.jpg) */
+  --bg-canvas: #bfe4dc;
+  --bg-folio: #faf8f2;
+  --bg-surface: #f1f5ee;
+  --text-primary: #20302b;
+  --text-secondary: #4e645d;
+  --border-hairline: #cbd6cd;
+  --accent-primary: #c6433a;       /* Tree House crimson flag */
+  --accent-primary-hover: #a8332b;
+  --accent-jade: #2d7d6d;          /* BMO & forest jade */
+  --accent-gold: #c98f24;          /* Jake warm ochre gold */
+  --accent-sky: #2e7eb8;           /* Finn sky blue */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  /* Đêm Sao Trên Nhà Cây (Starlit Land of Ooo Night) */
+  --bg-canvas: #0e1a22;
+  --bg-folio: #14232b;
+  --bg-surface: #1b2e36;
+  --text-primary: #f2efe6;
+  --text-secondary: #9fb5ae;
+  --border-hairline: #2a434c;
+  --accent-primary: #e05c4f;
+  --accent-primary-hover: #eb7165;
+  --accent-jade: #5bb8a2;
+  --accent-gold: #eab349;
+  --accent-sky: #6cb0df;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    transition: background-color 0.45s var(--ease-flow), color 0.45s var(--ease-flow);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .dark body,
+  .dark p,
+  .dark li {
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Soft storybook paper grain texture (opacity 0.025) */
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Elegant adventure-underline hover */
+.brush-link {
+  position: relative;
+  display: inline-block;
+}
+
+.brush-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s var(--ease-flow);
+}
+
+.brush-link:hover::after,
+.brush-link:focus-visible::after,
+.brush-link[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+/* Tactile stamp press micro-interaction */
+.stamp-press {
+  transition: transform 0.18s var(--ease-flow), background-color 0.2s var(--ease-flow),
+    border-color 0.2s var(--ease-flow), box-shadow 0.2s var(--ease-flow);
+}
+
+.stamp-press:hover {
+  transform: translateY(-1px);
+}
+
+.stamp-press:active {
+  transform: scale(0.97);
+}
+
+/* Frame gentle zoom */
+.editorial-frame {
+  overflow: hidden;
+}
+
+.editorial-frame-media {
+  transition: transform 0.8s var(--ease-flow);
+  will-change: transform;
+}
+
+.editorial-card:hover .editorial-frame-media {
+  transform: scale(1.045);
+}
+
+/* Slow Fade-Up Scroll Reveal */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease-flow), transform 0.8s var(--ease-flow);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scroll Unroll */
+.scroll-unroll {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.95s var(--ease-flow), opacity 0.8s var(--ease-flow);
+  will-change: clip-path, opacity;
+}
+
+.scroll-unroll.is-visible {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+/* Entrance animations */
+@keyframes inkFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-ink-in {
+  animation: inkFadeUp 0.8s var(--ease-flow) both;
+}
+
+.animate-ink-in-delay {
+  animation: inkFadeUp 0.85s 0.12s var(--ease-flow) both;
+}
+
+/* Hardcover book flip-open transition */
+@keyframes coverFlipOut {
+  0% {
+    opacity: 1;
+    transform: perspective(1800px) rotateY(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1800px) rotateY(-52deg) translateX(-44px) scale(0.95);
+  }
+}
+
+.animate-cover-flip {
+  transform-origin: left center;
+  animation: coverFlipOut 0.68s var(--ease-flow) forwards;
+}
+
+@keyframes folioOpenIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1500px) rotateY(8deg) translateY(12px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1500px) rotateY(0deg) translateY(0) scale(1);
+  }
+}
+
+.animate-folio-open {
+  transform-origin: center top;
+  animation: folioOpenIn 0.8s var(--ease-flow) both;
+}
+
+/* Drifting Land of Ooo cloud animations */
+@keyframes cloudDriftRight {
+  0% {
+    transform: translate3d(-16%, 0, 0);
+  }
+  100% {
+    transform: translate3d(116vw, 0, 0);
+  }
+}
+
+@keyframes fireflyFloat {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(10px, -18px, 0) scale(1.18);
+  }
+}
+
+@keyframes gentleBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 5.5s ease-in-out infinite;
+}
+
+@keyframes stickerFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+.animate-sticker-float {
+  animation: stickerFloat 4.8s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16) rotate(12deg);
+  }
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+/* Soft pastel Adventure Time accent stripe inspired by the user's sticker sheets */
+.sticker-rainbow-bar {
+  background: linear-gradient(
+    90deg,
+    #f38fb2 0%,
+    #f7c948 25%,
+    #4cc6b5 50%,
+    #6dc2e8 75%,
+    #c593e8 100%
+  );
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .scroll-unroll,
+  .animate-ink-in,
+  .animate-ink-in-delay,
+  .animate-cover-flip,
+  .animate-folio-open,
+  .animate-gentle-bob,
+  .animate-sticker-float,
+  .animate-star-twinkle {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ooo-cloud,
+  .ooo-mote {
+    display: none !important;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-folio);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-jade);
+}
+
+/* Print / Save PDF mode for LMS submission */
+@media print {
+  .no-print,
+  .paper-grain-overlay {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1f1f1f !important;
+  }
+
+  .reveal-up,
+  .scroll-unroll {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

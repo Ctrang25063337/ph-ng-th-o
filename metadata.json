@@ -1,0 +1,6 @@
+{
+  "name": "Digital Portfolio — Nguyễn Hải An Khánh",
+  "description": "Digital Portfolio học phần Nhập môn Công nghệ số và Trí tuệ Nhân tạo (VNU1001) của Nguyễn Hải An Khánh (MSSV 25040720, Trường Đại học Ngoại ngữ, ĐHQGHN), phong cách pastel xanh - hồng - tím dịu nhẹ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

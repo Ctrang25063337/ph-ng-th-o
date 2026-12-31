@@ -1,0 +1,65 @@
+﻿Họ và tên: Tạ Phương Thảo
+MSV: 25063313
+Trường: Đại học Luật - ĐHQGHN
+Mã lớp: VNU1001 QHL4
+
+
+Bài 4: Báo cáo sử dụng AI có trách nhiệm trong học tập và nghiên cứu
+1. Mục tiêu 
+Báo cáo này thực hiện nhằm đạt được các mục tiêu cụ thể sau:
+1. Phân tích quy chế: Làm rõ các quy định về liêm chính học thuật của Trường Đại học Luật, Đại học Quốc gia Hà Nội trong bối cảnh bùng nổ công nghệ AI.
+2. Ứng dụng thực tiễn: Thực nghiệm quy trình sử dụng AI hỗ trợ nghiên cứu pháp luật (Legal Research) đảm bảo tính chính xác và tuân thủ đạo đức.
+3. Đánh giá pháp lý & đạo đức: Phân tích các vấn đề về bản quyền, trách nhiệm giải trình khi sử dụng sản phẩm của AI dưới góc độ khoa học pháp lý.
+4. Xây dựng quy tắc ứng xử: Thiết lập bộ nguyên tắc cá nhân để hành nghề luật và học tập hiệu quả, minh bạch trong kỷ nguyên số.
+2. Nghiên cứu chính sách về AI
+1. Chính sách của trường
+- Hiện tại, văn bản gốc nền tảng là Quy định về Liêm chính học thuật của Đại học Quốc gia Hà Nội và các quy chế đào tạo tín chỉ hiện hành của Trường Đại học Luật.
++ Điểm mấu chốt: Trường Đại học Luật, Đại học Quốc gia Hà Nội  đặc biệt nghiêm khắc với hành vi "Đạo văn". Trong bối cảnh mới, việc sử dụng AI tạo sinh (ChatGPT, Gemini,...) để viết bài luận, tiểu luận rồi nộp như bài làm của mình được coi là hành vi gian lận (sử dụng tài liệu không được phép/sao chép ý tưởng không trích dẫn)
++ Yêu cầu: Sinh viên phải trích dẫn nguồn gốc rõ ràng cho mọi thông tin không phải do mình tự sáng tạo ra. Đối với AI, hiện nay trường khuyến khích sử dụng như công cụ hỗ trợ tư duy, không phải công cụ làm thay.
+2. So sánh và Nhận định
+- So với các trường Kỹ thuật (VD: Đại học Công nghệ - ĐHQGHN): Các trường kỹ thuật có thể tập trung vào việc AI viết code đúng hay sai. Tại trường Luật, trọng tâm không chỉ là "đúng sai" mà là "tính nguyên bản" (originality) và "cơ sở pháp lý".
+- Nhận định cá nhân: Chính sách của trường thể hiện sự thận trọng cần thiết của ngành Luật. Nghề luật đòi hỏi sự chính xác tuyệt đối về câu chữ và tư duy logic của con người. Nếu phó mặc cho AI, sinh viên luật sẽ mất đi kỹ năng quan trọng nhất: Tư duy phản biện pháp lý.
+3. Thực hiện nhiệm vụ học tập với sự hỗ trợ của AI
+1. Nhiệm vụ lựa chọn:
+        - Môn học: Dân sự
+        - Nhiệm vụ: Phân tích pháp lý về "Điều kiện có hiệu lực của hợp đồng dân sự theo Bộ luật Dân sự 2015" và tìm kiếm một ví dụ thực tiễn (Án lệ) liên quan.
+2. Quá trình thực hiện
+Bước 1: Tra cứu cơ sở pháp lý:
+        - Prompt: "Hãy liệt kê các điều kiện có hiệu lực của giao dịch dân sự theo Bộ luật Dân sự 2015 của Việt Nam. Trích dẫn điều luật cụ thể."
+        - Output của AI: AI liệt kê chính xác 4 điều kiện dựa trên Điều 117 BLDS 2015 (Năng lực chủ thể, Tự nguyện, Mục đích/nội dung không vi phạm điều cấm, Hình thức).
+        - Đánh giá: AI làm tốt việc tổng hợp nhanh văn bản luật.
+ Bước 2: Tìm kiếm Tình huống/ Án lệ
+        - Prompt: “Hãy tìm cho tôi một Án lệ của Việt Nam liên quan đến việc hợp đồng vô hiệu do giả tạo."
+        - Output của AI: AI gợi ý "Án lệ số 08/2016/AL". Tuy nhiên, nội dung AI tóm tắt lại có phần sai lệch so với bản án gốc.
+        - Phát hiện lỗi (Critical): AI thường bị "ảo giác" (hallucination) về nội dung chi tiết của bản án.
+ Bước 3: Quy trình “Human-in-the-loop”
+        - Kiểm chứng: Tôi đã truy cập trang congbobanan.toaan.gov.vn để đọc lại toàn văn Án lệ gốc. Tôi phát hiện AI đã tóm tắt sai phần "nhận định của Tòa án".
+        - Chỉnh sửa: Tôi sử dụng khung sườn do AI gợi ý, nhưng viết lại toàn bộ phần phân tích dựa trên văn bản Án lệ gốc mà tôi đã tải về.
+        - Tích hợp: Kết hợp lý thuyết (Điều 117) do AI tổng hợp (đã check) và phần phân tích Án lệ thực tế (do tôi tự viết).
+3. Trích dẫn minh bạch
+        Tuyên bố: Phần tổng hợp các Điều luật trong bài viết có sự hỗ trợ tra cứu của ChatGPT-4o. Việc phân tích Án lệ và lập luận pháp lý là sản phẩm tư duy độc lập của tác giả. Mọi trích dẫn luật đều được đối chiếu với Văn bản hợp nhất Bộ luật Dân sự 2015.
+4. Phân tích vấn đề đạo đức
+1. Ranh giới Hỗ trợ với Gian lận trong ngành Luật
+        - Hỗ trợ: Dùng AI để tóm tắt hồ sơ vụ án dài, tìm kiếm từ khóa trong văn bản luật, check lỗi chính tả trong văn bản tố tụng.
+        - Gian lận: Dùng AI để viết hộ bài bình luận án, hoặc bịa ra các điều luật/án lệ không có thật (đã từng có luật sư ở Mỹ bị phạt vì dùng ChatGPT trích dẫn án lệ giả).
+2. Vấn đề Sở hữu trí tuệ (IP)
+Dưới góc độ Luật Sở hữu trí tuệ Việt Nam:
+- Tác phẩm do AI tạo ra hiện chưa được bảo hộ quyền tác giả (do không phải sáng tạo của con người).
+- Sinh viên Luật cần ý thức rằng: Copy nội dung của AI vào bài làm không chỉ là đạo văn, mà còn là rủi ro về mặt pháp lý khi sử dụng thông tin không có bản quyền hoặc không xác thực.
+3. Tác động đến tư duy pháp lý
+        Nếu lạm dụng AI, sinh viên Luật sẽ mắc bệnh "Lười tư duy quy phạm". Nghề Luật cần khả năng giải thích luật (legal interpretation). AI chỉ đưa ra câu chữ bề mặt, không hiểu được "tinh thần pháp luật" (spirit of the law). Phụ thuộc vào AI sẽ tạo ra những cử nhân luật "rỗng tuếch".
+5. Bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm
+Là một sinh viên Luật, tôi xác lập 5 nguyên tắc sử dụng AI:
+1. Nguyên tắc Thượng tôn sự thật: Không bao giờ sử dụng trích dẫn pháp lý do AI cung cấp mà chưa đối chiếu với Văn bản quy phạm pháp luật gốc (Cơ sở dữ liệu Quốc gia về VBQPPL).
+2. Nguyên tắc Trách nhiệm cá nhân: Tôi chịu trách nhiệm pháp lý và đạo đức cho từng câu chữ trong bài nộp, bất kể nó được gợi ý từ công cụ nào.
+3. Nguyên tắc Bảo mật thông tin (Client Privilege): Tuyệt đối không đưa thông tin chi tiết của tình huống/khách hàng/đề tài nghiên cứu nhạy cảm lên AI (tránh vi phạm bảo mật dữ liệu).
+4. Nguyên tắc Công cụ hỗ trợ: Sử dụng AI như một Trợ lý pháp lý (Paralegal) để tra cứu, không dùng như một Luật sư trưởng để ra quyết định.
+5. Nguyên tắc Minh bạch: Luôn công khai việc sử dụng công cụ hỗ trợ trong phần "Lời nói đầu" hoặc "Tài liệu tham khảo".
+6. Infographic “Sử dụng AI có trách nhiệm trong học thuật”
+  
+
+
+
+7. Kết luận
+Sự xuất hiện của AI là cơ hội để nâng cao hiệu suất nghiên cứu nhưng không thể thay thế tư duy pháp lý độc lập – giá trị cốt lõi của sinh viên Luật. Qua quá trình phân tích và thực nghiệm, tôi nhận thức rõ rủi ro về tính chính xác (ảo giác AI) và vấn đề bản quyền khi sử dụng công nghệ này.
+Vì vậy, tôi cam kết tuân thủ nghiêm ngặt quy định liêm chính học thuật của ĐHQGHN với phương châm: Sử dụng minh bạch - Kiểm chứng kỹ lưỡng - Không phụ thuộc. AI chỉ là công cụ hỗ trợ, còn trách nhiệm và trí tuệ phải thuộc về con người.
